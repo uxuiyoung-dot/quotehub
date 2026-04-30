@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuoteHub</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --page: 1344px;
+      --line: #e5e7eb;
+      --muted: #6b7280;
+      --soft: #f3f4f6;
+      --ink: #111827;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #fff;
+      color: var(--ink);
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      letter-spacing: 0;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .site-header {
+      height: 68px;
+      border-bottom: 1px solid #d9d9d9;
+      background: #fff;
+    }
+
+    .shell {
+      width: min(var(--page), calc(100vw - 48px));
+      margin: 0 auto;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+
+    .logo {
+      display: block;
+      width: 97px;
+      height: 32px;
+      object-fit: contain;
+      object-position: left center;
+    }
+
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex: 0 0 auto;
+      background: #e5e7eb;
+    }
+
+    main {
+      padding-top: 32px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 318px 1fr;
+      gap: 32px;
+      height: 300px;
+    }
+
+    .preview {
+      border-radius: 20px;
+      overflow: hidden;
+      background-color: #f7f7f7;
+      background-image:
+        linear-gradient(45deg, #ececec 25%, transparent 25%),
+        linear-gradient(-45deg, #ececec 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #ececec 75%),
+        linear-gradient(-45deg, transparent 75%, #ececec 75%);
+    }
+
+    .preview.small {
+      background-position: 0 0, 0 18px, 18px -18px, -18px 0;
+      background-size: 36px 36px;
+    }
+
+    .preview.large {
+      border: 1px solid rgba(185, 185, 185, 0.3);
+      background-position: 0 0, 0 62px, 62px -62px, -62px 0;
+      background-size: 124px 124px;
+    }
+
+    .preview-media {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .content {
+      display: grid;
+      grid-template-columns: 318px 1fr;
+      gap: 24px;
+      margin-top: 40px;
+      align-items: start;
+    }
+
+    .sidebar {
+      min-height: 1004px;
+      border-right: 1px solid var(--line);
+      padding-right: 46px;
+    }
+
+    .sidebar-inner {
+      width: 271px;
+    }
+
+    .search {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      height: 40px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fff;
+      color: #9ca3af;
+    }
+
+    .search input {
+      width: 100%;
+      border: 0;
+      outline: 0;
+      color: #374151;
+      font-size: 14px;
+      background: transparent;
+    }
+
+    .search input::placeholder {
+      color: #65758b;
+    }
+
+    .sidebar-rule {
+      height: 1px;
+      background: var(--line);
+      margin: 24px 0;
+    }
+
+    .filter-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 18px;
+      margin-bottom: 18px;
+      color: #6b7280;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .type-list {
+      display: grid;
+      gap: 5px;
+    }
+
+    .type-button {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 8px;
+      color: #374151;
+      font-size: 14px;
+      text-align: left;
+    }
+
+    .type-button.active,
+    .type-button:hover {
+      background: #f3f4f6;
+      color: #111827;
+    }
+
+    .count {
+      color: #6b7280;
+      font-size: 13px;
+    }
+
+    .check-list {
+      display: grid;
+      gap: 18px;
+    }
+
+    .check-row {
+      display: grid;
+      grid-template-columns: 16px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 10px;
+      min-height: 18px;
+      color: #374151;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .check-row input {
+      width: 14px;
+      height: 14px;
+      margin: 0;
+      justify-self: center;
+      accent-color: #111827;
+    }
+
+    .reset {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 36px;
+      margin-top: 28px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      color: #111827;
+      font-size: 14px;
+      background: #fff;
+    }
+
+    .reset:hover {
+      background: #f9fafb;
+    }
+
+    .quote-list {
+      display: grid;
+      gap: 15px;
+    }
+
+    .quote-card {
+      position: relative;
+      min-height: 132px;
+      padding: 20px 16px 48px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fff;
+    }
+
+    .quote-body {
+      padding-right: 220px;
+    }
+
+    .quote-text {
+      margin: 0 0 8px;
+      color: #111827;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .quote-source {
+      margin: 0;
+      color: #9ca3af;
+      font-size: 13px;
+      line-height: 1.2;
+    }
+
+    .actions {
+      position: absolute;
+      right: 16px;
+      bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 14px;
+      color: #111827;
+      white-space: nowrap;
+    }
+
+    .action {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: #111827;
+      font-size: 12px;
+      line-height: 1;
+    }
+
+    .action.muted {
+      color: #a3a3a3;
+    }
+
+    .action svg {
+      width: 14px;
+      height: 14px;
+      stroke-width: 1.8;
+    }
+
+    .pagination {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 48px;
+      height: 40px;
+    }
+
+    .page-arrow,
+    .page-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      color: #111827;
+      font-size: 15px;
+    }
+
+    .page-arrow,
+    .page-number.active {
+      background: #f4f6f9;
+    }
+
+    .page-number:not(.active):hover,
+    .page-arrow:hover {
+      background: #f3f4f6;
+    }
+
+    .site-footer {
+      margin-top: 188px;
+      padding-bottom: 24px;
+    }
+
+    .footer-rule {
+      height: 1px;
+      background: #d9d9d9;
+      margin-bottom: 36px;
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: 1fr 200px 200px;
+      gap: 10px;
+      min-height: 104px;
+    }
+
+    .footer-logo {
+      align-self: start;
+    }
+
+    .footer-col {
+      display: grid;
+      align-content: start;
+      gap: 14px;
+      color: #111827;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .footer-col a {
+      color: rgba(0, 0, 0, 0.6);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .copyright {
+      margin: 35px 0 0;
+      color: #9ca3af;
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .admin-trigger {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 14px;
+      height: 14px;
+      margin-left: 6px;
+      color: #d1d5db;
+      font-size: 11px;
+      line-height: 1;
+      vertical-align: middle;
+    }
+
+    .admin-trigger:hover {
+      color: #6b7280;
+    }
+
+    .admin-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(17, 24, 39, 0.38);
+    }
+
+    .admin-overlay.is-open {
+      display: flex;
+    }
+
+    .admin-panel {
+      width: min(900px, 100%);
+      max-height: min(780px, calc(100vh - 48px));
+      overflow: auto;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: #fff;
+      box-shadow: 0 24px 80px rgba(15, 23, 42, 0.18);
+    }
+
+    .admin-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 22px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .admin-head h2 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .admin-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      color: #4b5563;
+      font-size: 22px;
+    }
+
+    .admin-close:hover {
+      background: #f3f4f6;
+    }
+
+    .admin-body {
+      display: grid;
+      gap: 22px;
+      padding: 22px;
+    }
+
+    .admin-login,
+    .admin-section {
+      display: grid;
+      gap: 14px;
+    }
+
+    .admin-section {
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+    }
+
+    .admin-section:first-child {
+      padding-top: 0;
+      border-top: 0;
+    }
+
+    .admin-section h3 {
+      margin: 0;
+      font-size: 15px;
+    }
+
+    .admin-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .admin-field {
+      display: grid;
+      gap: 8px;
+      color: #374151;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .admin-field input,
+    .admin-field textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px 12px;
+      color: #111827;
+      font: inherit;
+      font-weight: 500;
+      outline: 0;
+      background: #fff;
+    }
+
+    .admin-field textarea {
+      min-height: 86px;
+      resize: vertical;
+    }
+
+    .admin-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .admin-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 36px;
+      padding: 0 14px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      color: #111827;
+      font-size: 13px;
+      font-weight: 600;
+      background: #fff;
+    }
+
+    .admin-button.primary {
+      border-color: #111827;
+      color: #fff;
+      background: #111827;
+    }
+
+    .admin-button.danger {
+      color: #b91c1c;
+    }
+
+    .admin-message {
+      min-height: 18px;
+      margin: 0;
+      color: #6b7280;
+      font-size: 13px;
+    }
+
+    .admin-quote-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .admin-quote-item {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 14px;
+      align-items: center;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fff;
+    }
+
+    .admin-quote-item p {
+      margin: 0;
+      color: #111827;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .admin-quote-item small {
+      display: block;
+      margin-top: 5px;
+      color: #9ca3af;
+      font-size: 12px;
+    }
+
+    @media (max-width: 980px) {
+      .shell {
+        width: min(100% - 32px, var(--page));
+      }
+
+      .hero,
+      .content {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        height: auto;
+      }
+
+      .preview {
+        min-height: 220px;
+      }
+
+      .sidebar {
+        min-height: 0;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+        padding: 0 0 24px;
+      }
+
+      .sidebar-inner {
+        width: 100%;
+      }
+
+      .quote-card {
+        padding-bottom: 58px;
+      }
+
+      .quote-body {
+        padding-right: 0;
+      }
+
+      .actions {
+        right: 16px;
+        bottom: 18px;
+      }
+
+      .site-footer {
+        margin-top: 96px;
+      }
+
+      .footer-content {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .admin-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .admin-quote-item {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <img class="logo" src="QuoteHub Logo.png" alt="QuoteHub" />
+      <div class="avatar" aria-label="프로필">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="20" r="20" fill="#e5e7eb"></circle>
+          <circle cx="20" cy="15" r="7" fill="#9ca3af"></circle>
+          <ellipse cx="20" cy="35" rx="14" ry="10" fill="#9ca3af"></ellipse>
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero" aria-label="추천 영역">
+      <div class="preview small">
+        <img id="calendarImage" class="preview-media" src="메인/캘린더.jpg" alt="캘린더" />
+      </div>
+      <div class="preview large">
+        <img id="dailyQuoteImage" class="preview-media" src="메인/오늘의명언.jpg" alt="오늘의 명언" />
+      </div>
+    </section>
+
+    <section class="content">
+      <aside class="sidebar" aria-label="필터">
+        <div class="sidebar-inner">
+          <label class="search">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.35-4.35"></path>
+            </svg>
+            <input id="searchInput" type="search" placeholder="Search.." />
+          </label>
+
+          <div class="sidebar-rule"></div>
+
+          <div class="filter-title">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 6h13M8 12h13M8 18h13"></path>
+              <path d="M3 6h.01M3 12h.01M3 18h.01"></path>
+            </svg>
+            <span>유형</span>
+          </div>
+          <div id="typeFilters" class="type-list"></div>
+
+          <div class="sidebar-rule"></div>
+
+          <div class="filter-title">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 4h6l2 2h12v12.2c0 1-.8 1.8-1.8 1.8H3.8C2.8 20 2 19.2 2 18.2V4Z"></path>
+            </svg>
+            <span>세부 유형</span>
+          </div>
+          <div id="subTypeFilters" class="check-list"></div>
+
+          <button class="reset" type="button" onclick="resetFilters()">필터 초기화</button>
+        </div>
+      </aside>
+
+      <section aria-label="명언 목록">
+        <div id="quoteFeed" class="quote-list"></div>
+        <nav class="pagination" aria-label="페이지">
+          <button class="page-arrow" type="button" onclick="changePage(-1)" aria-label="이전 페이지">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m15 18-6-6 6-6"></path>
+            </svg>
+          </button>
+          <div id="pagination"></div>
+          <button class="page-arrow" type="button" onclick="changePage(1)" aria-label="다음 페이지">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m9 18 6-6-6-6"></path>
+            </svg>
+          </button>
+        </nav>
+      </section>
+    </section>
+  </main>
+
+  <footer class="shell site-footer">
+    <div class="footer-rule"></div>
+    <div class="footer-content">
+      <div class="footer-logo">
+        <img class="logo" src="QuoteHub Logo.png" alt="QuoteHub" />
+      </div>
+      <div class="footer-col">
+        <strong>지원</strong>
+        <a href="#">문의하기</a>
+      </div>
+      <div class="footer-col">
+        <strong>법적</strong>
+        <a href="#">이용약관</a>
+        <a href="#">개인정보 보호정책</a>
+      </div>
+    </div>
+    <p class="copyright">
+      © 2026 QuoteHub. All rights reserved.
+      <button class="admin-trigger" type="button" onclick="openAdmin()" aria-label="관리자">∗</button>
+    </p>
+  </footer>
+
+  <div id="adminOverlay" class="admin-overlay" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+    <div class="admin-panel">
+      <div class="admin-head">
+        <h2 id="adminTitle">QuoteHub 관리자</h2>
+        <button class="admin-close" type="button" onclick="closeAdmin()" aria-label="닫기">×</button>
+      </div>
+      <div class="admin-body">
+        <form id="adminLogin" class="admin-login" onsubmit="handleAdminLogin(event)">
+          <label class="admin-field">
+            관리자 암호
+            <input id="adminPassword" type="password" autocomplete="current-password" />
+          </label>
+          <div class="admin-actions">
+            <button class="admin-button primary" type="submit">입장</button>
+          </div>
+          <p id="adminLoginMessage" class="admin-message"></p>
+        </form>
+
+        <div id="adminWorkspace" hidden>
+          <section class="admin-section">
+            <h3>상단 이미지 변경</h3>
+            <div class="admin-grid">
+              <label class="admin-field">
+                좌측 캘린더 이미지
+                <input id="calendarFile" type="file" accept="image/*" onchange="handleHeroFile('calendar', this)" />
+              </label>
+              <label class="admin-field">
+                우측 오늘의 명언 이미지
+                <input id="dailyQuoteFile" type="file" accept="image/*" onchange="handleHeroFile('dailyQuote', this)" />
+              </label>
+            </div>
+            <div class="admin-actions">
+              <button class="admin-button" type="button" onclick="resetHeroImages()">기본 이미지로 복원</button>
+            </div>
+            <p id="adminImageMessage" class="admin-message"></p>
+          </section>
+
+          <section class="admin-section">
+            <h3>명언 추가/변경</h3>
+            <form id="quoteForm" class="admin-login" onsubmit="saveAdminQuote(event)">
+              <input id="quoteEditIndex" type="hidden" value="" />
+              <label class="admin-field">
+                명언
+                <textarea id="quoteTextInput" required></textarea>
+              </label>
+              <label class="admin-field">
+                출처
+                <input id="quoteSourceInput" type="text" required />
+              </label>
+              <div class="admin-actions">
+                <button class="admin-button primary" type="submit">저장</button>
+                <button class="admin-button" type="button" onclick="clearQuoteForm()">새 명언 작성</button>
+              </div>
+              <p id="adminQuoteMessage" class="admin-message"></p>
+            </form>
+          </section>
+
+          <section class="admin-section">
+            <h3>명언 목록</h3>
+            <div id="adminQuoteList" class="admin-quote-list"></div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ADMIN_PASSWORD_HASH = "f67133bca5715cae249cd761b991e0c79957ba60159229b9eab416ba3a20fe81";
+    const STORAGE_KEYS = {
+      quotes: "quotehub.admin.quotes",
+      calendar: "quotehub.admin.calendarImage",
+      dailyQuote: "quotehub.admin.dailyQuoteImage",
+    };
+
+    const typeFilters = [
+      { label: "전체", count: 22 },
+      { label: "명언", count: 22 },
+      { label: "명대사", count: 0 },
+      { label: "기타", count: 22 },
+    ];
+
+    const subTypeFilters = [
+      { label: "명언", count: 0 },
+      { label: "책", count: 0 },
+      { label: "드라마", count: 0 },
+      { label: "영화", count: 0 },
+      { label: "애니메이션", count: 0 },
+    ];
+
+    const defaultQuotes = [
+      { likes: null, saved: false, liked: false },
+      { likes: null, saved: false, liked: false },
+      { likes: null, saved: false, liked: false, soft: true },
+      { likes: null, saved: false, liked: false },
+      { likes: null, saved: false, liked: false },
+      { likes: null, saved: false, liked: false, soft: true },
+      { likes: null, saved: false, liked: false, soft: true },
+    ].map((item) => ({
+      text: "사소한 것들을 소중히 해야 해. 그것이 삶을 이루는 버팀목이니까.",
+      source: "애니메이션 <심슨네 가족들>",
+      copied: false,
+      ...item,
+    }));
+
+    let quotes = loadQuotes();
+
+    const state = {
+      activeType: 0,
+      checked: new Array(subTypeFilters.length).fill(false),
+      page: 1,
+      pages: 5,
+    };
+
+    function escapeHtml(value) {
+      const div = document.createElement("div");
+      div.textContent = value;
+      return div.innerHTML;
+    }
+
+    function loadQuotes() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.quotes) || "null");
+        if (Array.isArray(saved) && saved.length > 0) {
+          return saved.map((quote, index) => ({
+            likes: null,
+            saved: false,
+            liked: false,
+            copied: false,
+            soft: index % 3 === 2,
+            ...quote,
+          }));
+        }
+      } catch (error) {
+        localStorage.removeItem(STORAGE_KEYS.quotes);
+      }
+      return defaultQuotes.map((quote) => ({ ...quote }));
+    }
+
+    function persistQuotes() {
+      const adminQuotes = quotes.map(({ text, source, soft }) => ({ text, source, soft: Boolean(soft) }));
+      localStorage.setItem(STORAGE_KEYS.quotes, JSON.stringify(adminQuotes));
+    }
+
+    function loadHeroImages() {
+      const calendarImage = localStorage.getItem(STORAGE_KEYS.calendar);
+      const dailyQuoteImage = localStorage.getItem(STORAGE_KEYS.dailyQuote);
+      if (calendarImage) document.getElementById("calendarImage").src = calendarImage;
+      if (dailyQuoteImage) document.getElementById("dailyQuoteImage").src = dailyQuoteImage;
+    }
+
+    function renderTypeFilters() {
+      document.getElementById("typeFilters").innerHTML = typeFilters.map((item, index) => `
+        <button class="type-button ${state.activeType === index ? "active" : ""}" type="button" onclick="setType(${index})">
+          <span>${item.label}</span>
+          <span class="count">(${item.count})</span>
+        </button>
+      `).join("");
+    }
+
+    function renderSubTypeFilters() {
+      document.getElementById("subTypeFilters").innerHTML = subTypeFilters.map((item, index) => `
+        <label class="check-row">
+          <input type="checkbox" ${state.checked[index] ? "checked" : ""} onchange="toggleSubType(${index})" />
+          <span>${item.label}</span>
+          <span class="count">(${item.count})</span>
+        </label>
+      `).join("");
+    }
+
+    function icon(name, filled) {
+      if (name === "copy") {
+        return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>';
+      }
+      if (name === "save") {
+        return `<svg viewBox="0 0 24 24" fill="${filled ? "currentColor" : "none"}" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16Z"></path></svg>`;
+      }
+      return `<svg viewBox="0 0 24 24" fill="${filled ? "currentColor" : "none"}" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z"></path></svg>`;
+    }
+
+    function renderQuotes() {
+      document.getElementById("quoteFeed").innerHTML = quotes.map((quote, index) => {
+        const likes = quote.likes === null ? "좋아요" : quote.likes.toLocaleString("ko-KR");
+        return `
+          <article class="quote-card ${quote.soft ? "is-soft" : ""}">
+            <div class="quote-body">
+              <p class="quote-text">${escapeHtml(quote.text)}</p>
+              <p class="quote-source">${escapeHtml(quote.source)}</p>
+            </div>
+            <div class="actions">
+              <button class="action ${quote.copied ? "muted" : ""}" type="button" onclick="copyQuote(${index})">
+                ${icon("copy")}<span>${quote.copied ? "복사완료" : "복사"}</span>
+              </button>
+              <button class="action" type="button" onclick="toggleSave(${index})">
+                ${icon("save", quote.saved)}<span>저장</span>
+              </button>
+              <button class="action" type="button" onclick="toggleLike(${index})">
+                ${icon("heart", quote.liked)}<span>${likes}</span>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderPagination() {
+      document.getElementById("pagination").innerHTML = Array.from({ length: state.pages }, (_, index) => {
+        const page = index + 1;
+        return `<button class="page-number ${state.page === page ? "active" : ""}" type="button" onclick="goToPage(${page})">${page}</button>`;
+      }).join("");
+    }
+
+    function setType(index) {
+      state.activeType = index;
+      renderTypeFilters();
+    }
+
+    function toggleSubType(index) {
+      state.checked[index] = !state.checked[index];
+      renderSubTypeFilters();
+    }
+
+    function resetFilters() {
+      state.activeType = 0;
+      state.checked = new Array(subTypeFilters.length).fill(false);
+      document.getElementById("searchInput").value = "";
+      renderTypeFilters();
+      renderSubTypeFilters();
+    }
+
+    async function copyQuote(index) {
+      quotes[index].copied = true;
+      try {
+        await navigator.clipboard.writeText(quotes[index].text);
+      } catch (error) {
+        // Clipboard can be unavailable when the file is opened directly.
+      }
+      renderQuotes();
+    }
+
+    function toggleSave(index) {
+      quotes[index].saved = !quotes[index].saved;
+      renderQuotes();
+    }
+
+    function toggleLike(index) {
+      const quote = quotes[index];
+      quote.liked = !quote.liked;
+      quote.likes = quote.likes === null ? 1 : quote.likes + (quote.liked ? 1 : -1);
+      if (quote.likes <= 0) quote.likes = null;
+      renderQuotes();
+    }
+
+    function changePage(direction) {
+      state.page = Math.max(1, Math.min(state.pages, state.page + direction));
+      renderPagination();
+    }
+
+    function goToPage(page) {
+      state.page = page;
+      renderPagination();
+    }
+
+    async function hashAdminValue(value) {
+      const bytes = new TextEncoder().encode(value);
+      const digest = await crypto.subtle.digest("SHA-256", bytes);
+      return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
+    }
+
+    function openAdmin() {
+      document.getElementById("adminOverlay").classList.add("is-open");
+      document.getElementById("adminPassword").value = "";
+      document.getElementById("adminLoginMessage").textContent = "";
+      document.getElementById("adminPassword").focus();
+    }
+
+    function closeAdmin() {
+      document.getElementById("adminOverlay").classList.remove("is-open");
+    }
+
+    async function handleAdminLogin(event) {
+      event.preventDefault();
+      const passwordInput = document.getElementById("adminPassword");
+      const message = document.getElementById("adminLoginMessage");
+      if (!crypto.subtle) {
+        message.textContent = "이 브라우저에서는 암호 확인 기능을 사용할 수 없습니다.";
+        return;
+      }
+
+      const hash = await hashAdminValue(passwordInput.value);
+      if (hash !== ADMIN_PASSWORD_HASH) {
+        message.textContent = "암호가 맞지 않습니다.";
+        passwordInput.select();
+        return;
+      }
+
+      document.getElementById("adminLogin").hidden = true;
+      document.getElementById("adminWorkspace").hidden = false;
+      renderAdminQuotes();
+    }
+
+    function handleHeroFile(type, input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        const targetId = type === "calendar" ? "calendarImage" : "dailyQuoteImage";
+        const storageKey = type === "calendar" ? STORAGE_KEYS.calendar : STORAGE_KEYS.dailyQuote;
+        document.getElementById(targetId).src = reader.result;
+        localStorage.setItem(storageKey, reader.result);
+        document.getElementById("adminImageMessage").textContent = "이미지가 변경되었습니다.";
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetHeroImages() {
+      localStorage.removeItem(STORAGE_KEYS.calendar);
+      localStorage.removeItem(STORAGE_KEYS.dailyQuote);
+      document.getElementById("calendarImage").src = "메인/캘린더.jpg";
+      document.getElementById("dailyQuoteImage").src = "메인/오늘의명언.jpg";
+      document.getElementById("calendarFile").value = "";
+      document.getElementById("dailyQuoteFile").value = "";
+      document.getElementById("adminImageMessage").textContent = "기본 이미지로 복원했습니다.";
+    }
+
+    function clearQuoteForm() {
+      document.getElementById("quoteEditIndex").value = "";
+      document.getElementById("quoteTextInput").value = "";
+      document.getElementById("quoteSourceInput").value = "";
+      document.getElementById("adminQuoteMessage").textContent = "";
+    }
+
+    function saveAdminQuote(event) {
+      event.preventDefault();
+      const editIndex = document.getElementById("quoteEditIndex").value;
+      const text = document.getElementById("quoteTextInput").value.trim();
+      const source = document.getElementById("quoteSourceInput").value.trim();
+      const message = document.getElementById("adminQuoteMessage");
+
+      if (!text || !source) {
+        message.textContent = "명언과 출처를 모두 입력해주세요.";
+        return;
+      }
+
+      const quote = {
+        text,
+        source,
+        likes: null,
+        saved: false,
+        liked: false,
+        copied: false,
+        soft: false,
+      };
+
+      if (editIndex === "") {
+        quotes.unshift(quote);
+        message.textContent = "명언을 추가했습니다.";
+      } else {
+        quotes[Number(editIndex)] = { ...quotes[Number(editIndex)], ...quote };
+        message.textContent = "명언을 변경했습니다.";
+      }
+
+      persistQuotes();
+      clearQuoteForm();
+      renderQuotes();
+      renderAdminQuotes();
+    }
+
+    function editAdminQuote(index) {
+      document.getElementById("quoteEditIndex").value = String(index);
+      document.getElementById("quoteTextInput").value = quotes[index].text;
+      document.getElementById("quoteSourceInput").value = quotes[index].source;
+      document.getElementById("adminQuoteMessage").textContent = "선택한 명언을 편집 중입니다.";
+      document.getElementById("quoteTextInput").focus();
+    }
+
+    function deleteAdminQuote(index) {
+      if (!confirm("이 명언을 삭제할까요? 이 브라우저에 저장된 관리자 데이터에서 제거됩니다.")) return;
+      quotes.splice(index, 1);
+      persistQuotes();
+      clearQuoteForm();
+      renderQuotes();
+      renderAdminQuotes();
+    }
+
+    function renderAdminQuotes() {
+      const list = document.getElementById("adminQuoteList");
+      if (!list) return;
+
+      list.innerHTML = quotes.map((quote, index) => `
+        <article class="admin-quote-item">
+          <div>
+            <p>${escapeHtml(quote.text)}</p>
+            <small>${escapeHtml(quote.source)}</small>
+          </div>
+          <div class="admin-actions">
+            <button class="admin-button" type="button" onclick="editAdminQuote(${index})">변경</button>
+            <button class="admin-button danger" type="button" onclick="deleteAdminQuote(${index})">삭제</button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    loadHeroImages();
+    renderTypeFilters();
+    renderSubTypeFilters();
+    renderQuotes();
+    renderPagination();
+  </script>
+</body>
+</html>
